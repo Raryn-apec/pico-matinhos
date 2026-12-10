@@ -39,6 +39,11 @@ h1,h2,h3{text-wrap:balance;margin:0}.mono{font-family:"JetBrains Mono",ui-monosp
 .day-btn[aria-selected="true"] .day-sub{color:var(--accent-ink);opacity:.88}
 .day-rel{font-family:"Anton",sans-serif;font-size:22px;line-height:1.1}
 .day-sub{font-size:13px;color:var(--ink-muted)}
+.pref-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:-8px 0 22px}
+.seg{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-muted);padding:0 12px;min-height:38px;display:flex;align-items:center;border-radius:9px}
+.seg button:focus-visible{outline:3px solid var(--accent)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .verdict{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:30px}
 @media (max-width:640px){.verdict{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
@@ -71,6 +76,10 @@ section{margin-bottom:34px}
 .summary li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-muted)}
 .summary li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px}
 .summary li b{color:var(--ink)}
+.links h3{font-family:"Anton",sans-serif;font-weight:400;font-size:19px;margin-bottom:6px}
+.links a{display:flex;flex-direction:column;padding:10px 0;min-height:44px;border-top:1px solid var(--border);color:var(--accent);font-weight:600;text-decoration:none}
+.links a:first-of-type{border-top:0}
+.links a span{font-weight:400;font-size:13.5px;color:var(--ink-muted)}
 details.card summary{cursor:pointer;font-family:"Anton",sans-serif;font-size:17px;min-height:28px}
 details.card p{font-size:14px}
 footer{border-top:1px solid var(--border);padding-top:16px;font-size:13px;color:var(--ink-faint)}
@@ -88,6 +97,8 @@ footer p{margin:0 0 6px}footer a{color:var(--accent)}
 
   <div id="app" hidden>
     <div class="days" role="tablist" id="days"></div>
+    <div class="pref-row"><span class="label" style="margin:0">Maré que funciona no seu pico</span>
+      <div class="seg" id="pref"><button data-v="baixa">Baixa</button><button data-v="meia">Meia</button><button data-v="cheia">Cheia</button><button data-v="any">Tanto faz</button></div></div>
     <div class="verdict">
       <div class="card"><span class="label">Prancha do dia</span><span class="big" id="board"></span><p id="boardNote"></p></div>
       <div class="card"><span class="label">Melhor janela</span><span class="big mono" id="win" style="color:var(--ink);font-size:26px"></span><p id="winNote"></p></div>
@@ -101,6 +112,7 @@ footer p{margin:0 0 6px}footer a{color:var(--accent)}
           <span><span class="dot" style="background:var(--side)"></span>lateral</span>
           <span><span class="dot" style="background:var(--warn)"></span>maral</span>
           <span><span class="dot" style="background:var(--calm)"></span>calmo</span>
+          <span><span class="dot" style="background:var(--good-soft);border:1px solid var(--good)"></span>maré que você marcou</span>
           <span>toque numa hora pra ver detalhes</span>
         </div>
         <div class="tip" id="tip" hidden></div>
@@ -111,23 +123,29 @@ footer p{margin:0 0 6px}footer a{color:var(--accent)}
       <div class="periods" id="periods"></div>
     </section>
     <section class="card summary"><h3 id="sumTitle"></h3><ul id="summary"></ul></section>
+    <section class="card links">
+      <h3>Antes de descer, confira</h3>
+      <a href="https://www.skylinewebcams.com/webcam/brasil/parana/matinhos/caioba.html">Câmera de Caiobá <span>SkylineWebcams · às vezes fora do ar</span></a>
+      <a href="https://www.windy.com/webcams/1681846582">Câmera de Pontal do Paraná <span>Windy · a ~20 km, mostra o tamanho do mar na região</span></a>    </section>
     <section>
       <details class="card"><summary>Como ler esse boletim</summary>
         <p><b style="color:var(--good)">Terral</b> sopra da terra pro mar (oeste, noroeste, sudoeste) e deixa a parede lisa. <b style="color:var(--side)">Lateral</b> corre paralelo à praia (norte ou sul): fraco ainda dá. <b style="color:var(--warn)">Maral</b> sopra do mar (leste, nordeste, sudeste) e pica o mar.</p>
         <p><b>Altura</b> é a ondulação lá fora: ~0,4 m dá onda de canela a joelho na areia; ~0,6 m, de joelho a cintura; ~1 m, cintura a peito. <b>Período</b> curto (4–6 s) é onda fraca e nervosa; longo (10 s ou mais) vem organizada e com força.</p>
         <p>Onda pequena e período curto pedem <b>pranchão</b>: mais volume, entra fácil e não perde velocidade. A <b>pranchinha</b> pede onda de 1 m pra cima com período bom.</p>
+        <p><b>Maré</b> no litoral do Paraná varia até ~1,5 m e muda muito o fundo de areia: na seca a onda tende a ficar rápida e fechar; na cheia, gorda e quebrando perto da beira. Cada pico tem a sua: marque lá em cima a que funciona no seu, e a melhor janela passa a considerar isso.</p>
       </details>
     </section>
   </div>
 
   <footer>
     <p id="updated"></p>
-    <p>Dados de modelo da <a href="https://open-meteo.com/">Open-Meteo</a>: ondulação ao largo de Matinhos e vento na praia. Não inclui maré nem a batimetria exata do pico. Use como guia, não como previsão oficial.</p>
+    <p>Dados de modelo da <a href="https://open-meteo.com/">Open-Meteo</a>: ondulação do modelo Météo-France (o de grade mais fina perto da costa) e maré ao largo de Matinhos, vento na praia. A maré é de modelo: horário pode variar uns 30 min e a altura não é a da tábua oficial. Não inclui a batimetria exata do pico. Use como guia, não como previsão oficial.</p>
   </footer>
 </div>
 <script>
 {
-const MARINE='https://marine-api.open-meteo.com/v1/marine?latitude=-25.82&longitude=-48.45&hourly=wave_height,wave_period&timezone=America%2FSao_Paulo&forecast_days=2';
+const MARINE='https://marine-api.open-meteo.com/v1/marine?latitude=-25.82&longitude=-48.45&hourly=wave_height,wave_period,wave_direction&models=meteofrance_wave&timezone=America%2FSao_Paulo&forecast_days=2';
+const TIDE='https://marine-api.open-meteo.com/v1/marine?latitude=-25.82&longitude=-48.45&hourly=sea_level_height_msl&timezone=America%2FSao_Paulo&forecast_days=2';
 const WX='https://api.open-meteo.com/v1/forecast?latitude=-25.82&longitude=-48.53&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=2';
 const WD=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const $=id=>document.getElementById(id);
@@ -145,23 +163,45 @@ const range=(a,f=v=>br(v))=>{const lo=Math.min(...a),hi=Math.max(...a);return f(
 const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
 function meanDir(ds){let x=0,y=0;ds.forEach(d=>{x+=Math.cos(d*Math.PI/180);y+=Math.sin(d*Math.PI/180)});return(Math.atan2(y,x)*180/Math.PI+360)%360}
 
+let pref='meia';try{pref=localStorage.getItem('pico-mare')||'meia'}catch(e){}
+const PREF={baixa:'maré baixa',meia:'meia maré',cheia:'maré cheia',any:'qualquer maré'};
+const sgn=v=>(v<0?'−':'')+br(Math.abs(v),2);
+function tideInfo(D){
+  const t=D.tide.length===24?D.tide:new Array(24).fill(0);D.tide=t;
+  const lo=Math.min(...t),hi=Math.max(...t),r=hi-lo||1;
+  D.tst=t.map(v=>{const f=(v-lo)/r;return f<.33?'baixa':f>.67?'cheia':'meia'});
+  D.trend=t.map((v,h)=>{const n=h<23?t[h+1]-v:v-t[h-1];return Math.abs(n)<.05?'parada':n>0?'enchendo':'vazando'});
+  D.ext=[];for(let h=1;h<23;h++){
+    if(t[h]>=t[h-1]&&t[h]>t[h+1]&&t[h]>lo+r*.6)D.ext.push({h,k:'cheia',v:t[h]});
+    if(t[h]<=t[h-1]&&t[h]<t[h+1]&&t[h]<lo+r*.4)D.ext.push({h,k:'baixa',v:t[h]})}
+}
+const tideTxt=(D,a,b)=>D.tst[a]===D.tst[b]?D.tst[a]:D.tst[a]+' → '+D.tst[b];
 function analyse(D){
   const sr=+D.sunrise.slice(11,13), ss=+D.sunset.slice(11,13);
+  tideInfo(D);
   D.st=D.wind.map((w,h)=>status(w,D.dir[h]));
   const day=[];for(let h=sr;h<ss;h++)day.push(h);
   const wv=avg(day.map(h=>D.wave[h])), pr=avg(day.map(h=>D.per[h]));
   if(wv>=1.1&&pr>=8){D.board='Pranchinha';D.boardNote='Ondulação de ~'+m2(wv)+' m com período de '+br(pr,0)+' s: tem força pra pranchinha render.'}
   else if(wv>=0.85){D.board='Funboard';D.boardNote='Ondulação de ~'+m2(wv)+' m, mas período de ~'+br(pr,0)+' s. Um meio-termo de volume rende mais que a pranchinha.'}
   else{D.board='Pranchão';D.boardNote='Ondulação de ~'+m2(wv)+' m com período de ~'+br(pr,0)+' s: onda fraca. Volume extra compensa a falta de força.'}
-  const score=h=>{const s=D.st[h];return s==='good'||s==='calm'?3:s==='side'?(D.wind[h]<8?2:1):0};
-  let best=null,cur=null;
-  day.forEach(h=>{if(score(h)>=2){cur=cur&&cur[1]===h-1?[cur[0],h]:[h,h];if(!best||cur[1]-cur[0]>best[1]-best[0])best=cur.slice()}else cur=null});
+  const sd=meanDir(day.map(h=>D.wdir[h]));D.sdir=compass(sd);D.sgood=sd>=130&&sd<=215;
+  D.swellTxt=D.sgood?'Ondulação de '+D.sdir+': sul/sudeste é a direção que os guias de surf apontam como a melhor pro pico.'
+    :'Ondulação de '+D.sdir+'. Os guias de surf apontam a de sul como a melhor pro pico; com outra direção ele tende a render menos que o número sugere.';
+  const ws=h=>{const s=D.st[h];return s==='good'||s==='calm'?3:s==='side'?(D.wind[h]<8?2:1):0};
+  const findBest=(score,min)=>{const runs=[];let cur=null;
+    day.forEach(h=>{if(score(h)>=min){if(cur&&cur[1]===h-1)cur[1]=h;else{cur=[h,h];runs.push(cur)}}else cur=null});
+    const tot=([a,b])=>{let s=0;for(let h=a;h<=b;h++)s+=score(h);return s};
+    return runs.length?runs.reduce((x,y)=>tot(y)>tot(x)?y:x).slice():null};
+  let score=ws,best=null;D.tideMiss=false;
+  if(pref!=='any'){score=h=>ws(h)+(D.tst[h]===pref?1:-1);best=findBest(score,3);if(!best){D.tideMiss=true;score=ws}}
+  if(!best)best=findBest(score,2);
   if(!best){const h=day.reduce((b,h)=>score(h)>score(b)||(score(h)===score(b)&&D.wind[h]<D.wind[b])?h:b,day[0]);best=[h,h];D.noWin=true}
   const [a,b]=best, hrs=[];for(let h=a;h<=b;h++)hrs.push(h);
   D.win=(a===sr?hm(D.sunrise):a+'h')+' – '+(b+1>=ss?hm(D.sunset):(b+1)+'h');
   const kinds=[...new Set(hrs.map(h=>D.st[h]))].map(k=>lbl[k]);
   const rmax=Math.max(...hrs.map(h=>D.rain[h]));
-  D.winNote=(D.noWin?'Dia ruim de vento: essa é só a hora menos pior. ':'')+'Vento '+kinds.join(' e ')+' de '+range(hrs.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h, onda de '+range(hrs.map(h=>D.wave[h]),m2)+' m.'+(rmax>=40?' Chance de chuva de até '+rmax+'%.':'');
+  D.winNote=(D.noWin?'Dia ruim de vento: essa é só a hora menos pior. ':D.tideMiss?'Nenhuma hora com vento bom pega '+PREF[pref]+'; essa é a melhor pelo vento. ':'')+'Vento '+kinds.join(' e ')+' de '+range(hrs.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h, onda de '+range(hrs.map(h=>D.wave[h]),m2)+' m, maré '+tideTxt(D,a,b)+' ('+D.trend[Math.round((a+b)/2)]+').'+(rmax>=40?' Chance de chuva de até '+rmax+'%.':'');
   const P=[['05h – 08h','Manhã cedo',5,8],['09h – 12h','Manhã',9,12],['13h – 17h','Tarde',13,17],['18h – 23h','Noite',18,23]];
   D.periods=P.map(([t,n,s,e])=>{const H=[];for(let h=s;h<=e;h++)H.push(h);
     const cnt={};H.forEach(h=>cnt[D.st[h]]=(cnt[D.st[h]]||0)+1);
@@ -171,23 +211,33 @@ function analyse(D){
     let note={good:'Vento de terra deixa o mar liso.',side:'Vento lateral: fraco ainda dá, mas mexe a superfície.',warn:'Vento do mar pica a superfície, rajadas de até '+gmax.toFixed(0)+' km/h.',calm:'Quase sem vento, o mar tende a ficar liso.'}[k];
     if(r>=50)note+=' Chuva provável (até '+r+'%).';
     if(s>=18)note+=' O sol se põe às '+hm(D.sunset)+'.';
-    return{t,n,wave:range(H.map(h=>D.wave[h]),m2)+' m',per:range(H.map(h=>D.per[h]))+' s',wind:range(H.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h',rain:range(H.map(h=>D.rain[h]),v=>v.toFixed(0))+'%',k,chip:lbl[k]+(k==='calm'?' · variável':' · '+md),note}});
+    return{t,n,wave:range(H.map(h=>D.wave[h]),m2)+' m',per:range(H.map(h=>D.per[h]))+' s',wind:range(H.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h',rain:range(H.map(h=>D.rain[h]),v=>v.toFixed(0))+'%',tide:tideTxt(D,s,e),sd:compass(meanDir(H.map(h=>D.wdir[h]))),k,chip:lbl[k]+(k==='calm'?' · variável':' · '+md),note}});
   const firstWarn=day.find(h=>h>b&&D.st[h]==='warn');
   const rainy=day.filter(h=>D.rain[h]>=50);
   D.summary=['<b>'+D.board+'.</b> '+D.boardNote,
+    '<b>Direção:</b> '+D.swellTxt,
     '<b>Melhor hora: '+D.win+'.</b> '+D.winNote,
     firstWarn!==undefined?'<b>Maral a partir das '+firstWarn+'h.</b> Rajadas de até '+Math.max(...day.filter(h=>h>=firstWarn).map(h=>D.gust[h])).toFixed(0)+' km/h depois disso.':'<b>Sem maral forte durante o dia.</b> Dá pra voltar mais tarde se a onda segurar.',
     rainy.length?'<b>Chuva:</b> chance acima de 50% entre '+rainy[0]+'h e '+(rainy[rainy.length-1]+1)+'h.':'<b>Chuva:</b> pouca chance durante o dia.',
-    '<b>Sol:</b> nasce '+hm(D.sunrise)+', se põe '+hm(D.sunset)+'. Confira a tábua de maré antes de descer.'];
-  D.card=range(day.map(h=>D.wave[h]),m2)+' m · melhor '+D.win;
+    tideSummary(D),
+    '<b>Sol:</b> nasce '+hm(D.sunrise)+', se põe '+hm(D.sunset)+'.'];
+  D.card=range(day.map(h=>D.wave[h]),m2)+' m de '+D.sdir+' · melhor '+D.win;
   return D;
 }
 
-let DAYS=[],sel=0;
+function tideSummary(D){
+  const f=k=>D.ext.filter(e=>e.k===k).map(e=>e.h+'h ('+sgn(e.v)+' m)').join(' e ');
+  const c=f('cheia'),b=f('baixa');
+  return '<b>Maré:</b> '+[c&&'cheia às '+c,b&&'baixa às '+b].filter(Boolean).join('; ')+'.'+(pref!=='any'?' A melhor janela já considera '+PREF[pref]+', que você marcou como a boa do seu pico.':'');
+}
+let DAYS=[],sel=0,last=null;
 function build(m,w,stamp){
+  last=[m,w,stamp];
   const keys=w.daily.time;
   DAYS=keys.map((k,i)=>{const s=i*24,e=s+24;return analyse({date:k,sunrise:w.daily.sunrise[i],sunset:w.daily.sunset[i],
     wave:m.hourly.wave_height.slice(s,e).map(v=>v??0),per:m.hourly.wave_period.slice(s,e).map(v=>v??0),
+    tide:((m.tide&&m.tide.sea_level_height_msl)||[]).slice(s,e).map(v=>v??0),
+    wdir:(m.hourly.wave_direction||[]).slice(s,e).map(v=>v??90),
     wind:w.hourly.wind_speed_10m.slice(s,e),dir:w.hourly.wind_direction_10m.slice(s,e),gust:w.hourly.wind_gusts_10m.slice(s,e),rain:w.hourly.precipitation_probability.slice(s,e).map(v=>v??0)})});
   const t=DAYS.findIndex(d=>diff(d.date)===0); if(t>=0&&sel<t)sel=t; if(sel>=DAYS.length)sel=0;
   const u=new Date(stamp);$('updated').textContent='Previsão atualizada em '+pad(u.getDate())+'/'+pad(u.getMonth()+1)+' às '+pad(u.getHours())+':'+pad(u.getMinutes())+'.';
@@ -197,16 +247,19 @@ function render(){
   const D=DAYS[sel];
   $('days').innerHTML=DAYS.map((d,i)=>'<button class="day-btn" role="tab" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span class="day-rel">'+rel(diff(d.date))+'</span><span class="day-sub">'+fmt(d.date)+'</span><span class="day-sub">'+d.card+'</span></button>').join('');
   $('board').textContent=D.board;$('boardNote').textContent=D.boardNote;$('win').textContent=D.win;$('winNote').textContent=D.winNote;
-  $('periods').innerHTML=D.periods.map(p=>'<div class="pc"><span class="pt">'+p.t+'</span><span class="pn">'+p.n+'</span><div class="st"><span>Ondulação</span><b>'+p.wave+'</b></div><div class="st"><span>Período</span><b>'+p.per+'</b></div><div class="st"><span>Vento</span><b>'+p.wind+'</b></div><div class="st"><span>Chuva</span><b>'+p.rain+'</b></div><span class="chip '+p.k+'">'+p.chip+'</span><p class="note">'+p.note+'</p></div>').join('');
+  $('periods').innerHTML=D.periods.map(p=>'<div class="pc"><span class="pt">'+p.t+'</span><span class="pn">'+p.n+'</span><div class="st"><span>Ondulação</span><b>'+p.wave+'</b></div><div class="st"><span>Período</span><b>'+p.per+'</b></div><div class="st"><span>Vem de</span><b>'+p.sd+'</b></div><div class="st"><span>Vento</span><b>'+p.wind+'</b></div><div class="st"><span>Chuva</span><b>'+p.rain+'</b></div><div class="st"><span>Maré</span><b>'+p.tide+'</b></div><span class="chip '+p.k+'">'+p.chip+'</span><p class="note">'+p.note+'</p></div>').join('');
   $('sumTitle').textContent='Resumo · '+rel(diff(D.date)).toLowerCase()+', '+fmt(D.date).split(' · ')[1];
   $('summary').innerHTML=D.summary.map(s=>'<li><span>'+s+'</span></li>').join('');
   chart(D);
 }
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day-btn');if(b){sel=+b.dataset.i;render()}});
+function paintPref(){[...$('pref').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===pref))}
+paintPref();
+$('pref').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pref=b.dataset.v;try{localStorage.setItem('pico-mare',pref)}catch(_){}paintPref();if(last)build(...last)});
 
 const svg=$('chart'),NS='http://www.w3.org/2000/svg',tip=$('tip');
-const W=900,pL=36,pR=14,wT=20,wH=110,nT=wT+wH+36,nH=100,aB=nT+nH+22,pW=W-pL-pR;
-const x=h=>pL+(h/23)*pW,ny=v=>nT+nH-(Math.min(v,20)/20)*nH;
+const W=900,pL=36,pR=14,wT=20,wH=90,tT=wT+wH+36,tH=70,nT=tT+tH+36,nH=90,aB=nT+nH+22,pW=W-pL-pR;
+const x=h=>pL+(h/23)*pW,ny=v=>nT+nH-(Math.min(v,20)/20)*nH,ty=v=>tT+tH-((Math.max(-1.1,Math.min(1.1,v))+1.1)/2.2)*tH;
 function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;svg.appendChild(e);return e}
 const col=s=>'var(--'+s+')';
 function chart(D){
@@ -219,12 +272,18 @@ function chart(D){
   [10,20].forEach(v=>el('text',{x:pL-6,y:ny(v)+4,'text-anchor':'end',fill:'var(--ink-faint)','font-family':'JetBrains Mono,monospace','font-size':10},v));
   let a='M'+x(0)+','+wy(0);D.wave.forEach((v,h)=>a+=' L'+x(h)+','+wy(v));el('path',{d:a+' L'+x(23)+','+wy(0)+' Z',fill:'var(--wave-fill)'});
   el('path',{d:'M'+D.wave.map((v,h)=>x(h)+','+wy(v)).join(' L'),fill:'none',stroke:'var(--wave-line)','stroke-width':2.5,'stroke-linejoin':'round'});
+  el('text',{x:pL,y:tT-6,fill:'var(--ink-muted)','font-family':'Work Sans','font-size':13,'font-weight':600},'Maré (m)');
+  if(pref!=='any')D.tst.forEach((s,h)=>{if(s===pref)el('rect',{x:x(h)-pW/46,y:tT,width:pW/23,height:tH,fill:'var(--good-soft)'})});
+  el('line',{x1:pL,y1:ty(0),x2:W-pR,y2:ty(0),stroke:'var(--border)','stroke-dasharray':'3 4'});
+  el('path',{d:'M'+D.tide.map((v,h)=>x(h)+','+ty(v)).join(' L'),fill:'none',stroke:'var(--ink-muted)','stroke-width':2.5,'stroke-linejoin':'round'});
+  D.ext.forEach(e=>{const up=e.k==='cheia';el('circle',{cx:x(e.h),cy:ty(e.v),r:4,fill:'var(--ink)'});
+    el('text',{x:x(e.h),y:up?ty(e.v)-8:ty(e.v)+17,'text-anchor':'middle',fill:'var(--ink)','font-family':'JetBrains Mono,monospace','font-size':11},(up?'cheia ':'seca ')+e.h+'h')});
   const bw=pW/24*.62;
   D.wind.forEach((w,h)=>{const s=D.st[h],by=ny(w);el('rect',{x:x(h)-bw/2,y:by,width:bw,height:nT+nH-by,fill:col(s),opacity:.85,rx:2});
     const r=((D.dir[h]+180)%360-90)*Math.PI/180,cx=x(h),cy=nT+nH+10;el('line',{x1:cx,y1:cy,x2:cx+Math.cos(r)*7,y2:cy+Math.sin(r)*7,stroke:col(s),'stroke-width':2,'stroke-linecap':'round'})});
   svg.setAttribute('viewBox','0 0 '+W+' '+(aB+30));
   D.wind.forEach((w,h)=>{const hit=el('rect',{x:x(h)-pW/48,y:0,width:pW/24,height:aB,fill:'transparent'});
-    const show=()=>{tip.innerHTML='<b>'+pad(h)+'h</b><br>onda '+m2(D.wave[h])+' m · per. '+br(D.per[h])+' s<br>vento '+br(w)+' km/h '+compass(D.dir[h])+' · '+lbl[D.st[h]]+'<br>rajada '+br(D.gust[h])+' km/h · chuva '+D.rain[h]+'%';
+    const show=()=>{tip.innerHTML='<b>'+pad(h)+'h</b><br>onda '+m2(D.wave[h])+' m de '+compass(D.wdir[h])+' · per. '+br(D.per[h])+' s<br>vento '+br(w)+' km/h '+compass(D.dir[h])+' · '+lbl[D.st[h]]+'<br>rajada '+br(D.gust[h])+' km/h · chuva '+D.rain[h]+'%<br>maré '+sgn(D.tide[h])+' m · '+D.tst[h]+', '+D.trend[h];
       const rc=svg.getBoundingClientRect(),wr=tip.parentElement.getBoundingClientRect();let left=x(h)*rc.width/W+rc.left-wr.left;left=Math.max(110,Math.min(wr.width-110,left));tip.style.left=left+'px';tip.style.top=(rc.top-wr.top+10)+'px';tip.hidden=false};
     hit.addEventListener('mouseenter',show);hit.addEventListener('click',show);hit.addEventListener('mouseleave',()=>tip.hidden=true)});
 }
@@ -233,7 +292,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#chart'))tip.hidden=
 async function load(){
   $('refresh').textContent='↻ Atualizando…';
   try{
-    const [m,w]=await Promise.all([fetch(MARINE).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(WX).then(r=>{if(!r.ok)throw 0;return r.json()})]);
+    const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+    const [m,w,t]=await Promise.all([get(MARINE),get(WX),get(TIDE).catch(()=>null)]);
+    m.tide=t&&t.hourly;
     const stamp=Date.now();try{localStorage.setItem('pico',JSON.stringify({m,w,stamp}))}catch(e){}
     build(m,w,stamp);
   }catch(e){

@@ -1,6 +1,6 @@
 // Guarda a "casca" do app pra abrir rápido e funcionar sem internet.
 // A previsão sempre vem da rede; sem internet, a página usa a última salva.
-const CACHE = 'pico-v1';
+const CACHE = 'pico-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
