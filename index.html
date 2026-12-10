@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pico de Matinhos</title>
+<meta name="description" content="Boletim de surf do Pico de Matinhos: hoje e amanhã, hora a hora.">
+<meta name="theme-color" content="#0E7C86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Matinhos">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#EFE9D8;--surface:#F8F4E8;--ink:#16343A;--ink-muted:#4C6A6E;--ink-faint:#7C9598;--border:rgba(22,52,58,.14);--accent:#0E7C86;--accent-ink:#F8F4E8;--good:#2F9E58;--good-soft:rgba(47,158,88,.14);--warn:#D9622B;--warn-soft:rgba(217,98,43,.14);--side:#B8860B;--side-soft:rgba(184,134,11,.15);--calm:#7C8A8C;--calm-soft:rgba(124,138,140,.14);--wave-fill:rgba(14,124,134,.18);--wave-line:#0E7C86;--shadow:0 1px 2px rgba(22,52,58,.06),0 8px 24px rgba(22,52,58,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0B2027;--surface:#112E35;--ink:#EAF3EF;--ink-muted:#9FC2C2;--ink-faint:#6E9496;--border:rgba(234,243,239,.14);--accent:#3FD6C9;--accent-ink:#06211F;--good:#5BD98A;--good-soft:rgba(91,217,138,.16);--warn:#FF8A5B;--warn-soft:rgba(255,138,91,.16);--side:#E8C25A;--side-soft:rgba(232,194,90,.16);--calm:#90A6A7;--calm-soft:rgba(144,166,167,.14);--wave-fill:rgba(63,214,201,.16);--wave-line:#3FD6C9;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Work Sans",system-ui,-apple-system,sans-serif;line-height:1.5;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.page{max-width:920px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3{text-wrap:balance;margin:0}.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.masthead{border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.eyebrow{font-size:13px;color:var(--accent);font-weight:700}
+.refresh{all:unset;cursor:pointer;font-size:13px;color:var(--ink-muted);padding:10px 12px;margin:-10px -12px;border-radius:10px}
+.refresh:focus-visible{outline:3px solid var(--accent)}
+.masthead h1{font-family:"Anton",sans-serif;font-weight:400;font-size:clamp(40px,11vw,68px);line-height:.95}
+.loc{margin:6px 0 0;color:var(--ink-muted);font-size:14.5px}
+.install{display:none;background:var(--surface);border:1px dashed var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:18px;font-size:14px;color:var(--ink-muted)}
+.install b{color:var(--ink)}
+.msg{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--ink-muted);margin-bottom:18px}
+.msg.err{border-color:var(--warn);background:var(--warn-soft);color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.day-btn{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:2px solid var(--border);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;box-shadow:var(--shadow);min-height:44px}
+.day-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.day-btn[aria-selected="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.day-btn[aria-selected="true"] .day-sub{color:var(--accent-ink);opacity:.88}
+.day-rel{font-family:"Anton",sans-serif;font-size:22px;line-height:1.1}
+.day-sub{font-size:13px;color:var(--ink-muted)}
+.verdict{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:30px}
+@media (max-width:640px){.verdict{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.label{font-size:13px;color:var(--ink-faint);display:block;margin-bottom:4px}
+.big{font-family:"Anton",sans-serif;font-weight:400;font-size:30px;color:var(--accent);margin-bottom:4px;display:block}
+.card p{color:var(--ink-muted);font-size:14.5px;margin:4px 0 0}
+section{margin-bottom:34px}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sh h3{font-family:"Anton",sans-serif;font-weight:400;font-size:19px}.sh .rule{flex:1;height:1px;background:var(--border)}
+.chart-card{padding:14px 12px 8px;position:relative}
+.chart-scroll{overflow-x:auto}
+#chart{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;padding:10px 4px 2px;font-size:13px;color:var(--ink-muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-100%);z-index:5}
+.tip b{color:var(--accent)}
+.periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.periods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.periods{grid-template-columns:1fr}}
+.pc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.pt{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink-faint)}
+.pn{font-family:"Anton",sans-serif;font-size:18px}
+.st{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink-muted)}
+.st b{color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:600;white-space:nowrap}
+.chip{align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;font-family:"JetBrains Mono",monospace}
+.chip.good{background:var(--good-soft);color:var(--good)}.chip.warn{background:var(--warn-soft);color:var(--warn)}.chip.side{background:var(--side-soft);color:var(--side)}.chip.calm{background:var(--calm-soft);color:var(--calm)}
+.note{font-size:13.5px;color:var(--ink-muted);margin:0}
+.summary h3{font-family:"Anton",sans-serif;font-weight:400;font-size:19px;margin-bottom:10px}
+.summary ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.summary li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-muted)}
+.summary li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-top:8px}
+.summary li b{color:var(--ink)}
+details.card summary{cursor:pointer;font-family:"Anton",sans-serif;font-size:17px;min-height:28px}
+details.card p{font-size:14px}
+footer{border-top:1px solid var(--border);padding-top:16px;font-size:13px;color:var(--ink-faint)}
+footer p{margin:0 0 6px}footer a{color:var(--accent)}
+</style></head><body>
+<div class="page">
+  <header class="masthead">
+    <div class="top"><span class="eyebrow">Boletim de surf</span><button class="refresh" id="refresh">↻ Atualizar</button></div>
+    <h1>PICO DE MATINHOS</h1>
+    <p class="loc">Matinhos · Litoral do Paraná — hoje e amanhã, hora a hora</p>
+  </header>
+
+  <div class="install" id="install">Pra instalar como app: toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</div>
+  <div class="msg" id="msg">Buscando a previsão…</div>
+
+  <div id="app" hidden>
+    <div class="days" role="tablist" id="days"></div>
+    <div class="verdict">
+      <div class="card"><span class="label">Prancha do dia</span><span class="big" id="board"></span><p id="boardNote"></p></div>
+      <div class="card"><span class="label">Melhor janela</span><span class="big mono" id="win" style="color:var(--ink);font-size:26px"></span><p id="winNote"></p></div>
+    </div>
+    <section>
+      <div class="sh"><h3>Vento e ondulação, hora a hora</h3><div class="rule"></div></div>
+      <div class="card chart-card">
+        <div class="chart-scroll"><svg id="chart" viewBox="0 0 900 300"></svg></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--good)"></span>terral</span>
+          <span><span class="dot" style="background:var(--side)"></span>lateral</span>
+          <span><span class="dot" style="background:var(--warn)"></span>maral</span>
+          <span><span class="dot" style="background:var(--calm)"></span>calmo</span>
+          <span>toque numa hora pra ver detalhes</span>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+    </section>
+    <section>
+      <div class="sh"><h3>O dia em 4 janelas</h3><div class="rule"></div></div>
+      <div class="periods" id="periods"></div>
+    </section>
+    <section class="card summary"><h3 id="sumTitle"></h3><ul id="summary"></ul></section>
+    <section>
+      <details class="card"><summary>Como ler esse boletim</summary>
+        <p><b style="color:var(--good)">Terral</b> sopra da terra pro mar (oeste, noroeste, sudoeste) e deixa a parede lisa. <b style="color:var(--side)">Lateral</b> corre paralelo à praia (norte ou sul): fraco ainda dá. <b style="color:var(--warn)">Maral</b> sopra do mar (leste, nordeste, sudeste) e pica o mar.</p>
+        <p><b>Altura</b> é a ondulação lá fora: ~0,4 m dá onda de canela a joelho na areia; ~0,6 m, de joelho a cintura; ~1 m, cintura a peito. <b>Período</b> curto (4–6 s) é onda fraca e nervosa; longo (10 s ou mais) vem organizada e com força.</p>
+        <p>Onda pequena e período curto pedem <b>pranchão</b>: mais volume, entra fácil e não perde velocidade. A <b>pranchinha</b> pede onda de 1 m pra cima com período bom.</p>
+      </details>
+    </section>
+  </div>
+
+  <footer>
+    <p id="updated"></p>
+    <p>Dados de modelo da <a href="https://open-meteo.com/">Open-Meteo</a>: ondulação ao largo de Matinhos e vento na praia. Não inclui maré nem a batimetria exata do pico. Use como guia, não como previsão oficial.</p>
+  </footer>
+</div>
+<script>
+{
+const MARINE='https://marine-api.open-meteo.com/v1/marine?latitude=-25.82&longitude=-48.45&hourly=wave_height,wave_period&timezone=America%2FSao_Paulo&forecast_days=2';
+const WX='https://api.open-meteo.com/v1/forecast?latitude=-25.82&longitude=-48.53&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability&daily=sunrise,sunset&timezone=America%2FSao_Paulo&forecast_days=2';
+const WD=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const $=id=>document.getElementById(id);
+const pad=n=>(n<10?'0':'')+n, br=(v,d=1)=>v.toFixed(d).replace('.',','), m2=v=>br(v,2);
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const todayKey=()=>{const n=new Date();return n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate())};
+const diff=k=>Math.round((parse(k)-parse(todayKey()))/864e5);
+const rel=n=>n===0?'Hoje':n===1?'Amanhã':n===-1?'Ontem':n>1?'Em '+n+' dias':'Há '+(-n)+' dias';
+const fmt=k=>{const t=parse(k);return WD[t.getDay()]+' · '+pad(t.getDate())+'/'+pad(t.getMonth()+1)};
+const hm=s=>{const[h,m]=s.slice(11,16).split(':');return +h+'h'+m};
+function status(w,d){if(w<4)return'calm';if(d>=200&&d<=340)return'good';if(d>340||d<=30||(d>=150&&d<200))return'side';return'warn'}
+const lbl={good:'terral',side:'lateral',warn:'maral',calm:'calmo'};
+const compass=g=>['N','NNE','NE','ENE','L','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(g/22.5)%16];
+const range=(a,f=v=>br(v))=>{const lo=Math.min(...a),hi=Math.max(...a);return f(lo)===f(hi)?f(lo):f(lo)+'–'+f(hi)};
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+function meanDir(ds){let x=0,y=0;ds.forEach(d=>{x+=Math.cos(d*Math.PI/180);y+=Math.sin(d*Math.PI/180)});return(Math.atan2(y,x)*180/Math.PI+360)%360}
+
+function analyse(D){
+  const sr=+D.sunrise.slice(11,13), ss=+D.sunset.slice(11,13);
+  D.st=D.wind.map((w,h)=>status(w,D.dir[h]));
+  const day=[];for(let h=sr;h<ss;h++)day.push(h);
+  const wv=avg(day.map(h=>D.wave[h])), pr=avg(day.map(h=>D.per[h]));
+  if(wv>=1.1&&pr>=8){D.board='Pranchinha';D.boardNote='Ondulação de ~'+m2(wv)+' m com período de '+br(pr,0)+' s: tem força pra pranchinha render.'}
+  else if(wv>=0.85){D.board='Funboard';D.boardNote='Ondulação de ~'+m2(wv)+' m, mas período de ~'+br(pr,0)+' s. Um meio-termo de volume rende mais que a pranchinha.'}
+  else{D.board='Pranchão';D.boardNote='Ondulação de ~'+m2(wv)+' m com período de ~'+br(pr,0)+' s: onda fraca. Volume extra compensa a falta de força.'}
+  const score=h=>{const s=D.st[h];return s==='good'||s==='calm'?3:s==='side'?(D.wind[h]<8?2:1):0};
+  let best=null,cur=null;
+  day.forEach(h=>{if(score(h)>=2){cur=cur&&cur[1]===h-1?[cur[0],h]:[h,h];if(!best||cur[1]-cur[0]>best[1]-best[0])best=cur.slice()}else cur=null});
+  if(!best){const h=day.reduce((b,h)=>score(h)>score(b)||(score(h)===score(b)&&D.wind[h]<D.wind[b])?h:b,day[0]);best=[h,h];D.noWin=true}
+  const [a,b]=best, hrs=[];for(let h=a;h<=b;h++)hrs.push(h);
+  D.win=(a===sr?hm(D.sunrise):a+'h')+' – '+(b+1>=ss?hm(D.sunset):(b+1)+'h');
+  const kinds=[...new Set(hrs.map(h=>D.st[h]))].map(k=>lbl[k]);
+  const rmax=Math.max(...hrs.map(h=>D.rain[h]));
+  D.winNote=(D.noWin?'Dia ruim de vento: essa é só a hora menos pior. ':'')+'Vento '+kinds.join(' e ')+' de '+range(hrs.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h, onda de '+range(hrs.map(h=>D.wave[h]),m2)+' m.'+(rmax>=40?' Chance de chuva de até '+rmax+'%.':'');
+  const P=[['05h – 08h','Manhã cedo',5,8],['09h – 12h','Manhã',9,12],['13h – 17h','Tarde',13,17],['18h – 23h','Noite',18,23]];
+  D.periods=P.map(([t,n,s,e])=>{const H=[];for(let h=s;h<=e;h++)H.push(h);
+    const cnt={};H.forEach(h=>cnt[D.st[h]]=(cnt[D.st[h]]||0)+1);
+    const k=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])[0];
+    const gmax=Math.max(...H.map(h=>D.gust[h])), r=Math.max(...H.map(h=>D.rain[h]));
+    const md=compass(meanDir(H.filter(h=>D.st[h]===k).map(h=>D.dir[h])));
+    let note={good:'Vento de terra deixa o mar liso.',side:'Vento lateral: fraco ainda dá, mas mexe a superfície.',warn:'Vento do mar pica a superfície, rajadas de até '+gmax.toFixed(0)+' km/h.',calm:'Quase sem vento, o mar tende a ficar liso.'}[k];
+    if(r>=50)note+=' Chuva provável (até '+r+'%).';
+    if(s>=18)note+=' O sol se põe às '+hm(D.sunset)+'.';
+    return{t,n,wave:range(H.map(h=>D.wave[h]),m2)+' m',per:range(H.map(h=>D.per[h]))+' s',wind:range(H.map(h=>D.wind[h]),v=>v.toFixed(0))+' km/h',rain:range(H.map(h=>D.rain[h]),v=>v.toFixed(0))+'%',k,chip:lbl[k]+(k==='calm'?' · variável':' · '+md),note}});
+  const firstWarn=day.find(h=>h>b&&D.st[h]==='warn');
+  const rainy=day.filter(h=>D.rain[h]>=50);
+  D.summary=['<b>'+D.board+'.</b> '+D.boardNote,
+    '<b>Melhor hora: '+D.win+'.</b> '+D.winNote,
+    firstWarn!==undefined?'<b>Maral a partir das '+firstWarn+'h.</b> Rajadas de até '+Math.max(...day.filter(h=>h>=firstWarn).map(h=>D.gust[h])).toFixed(0)+' km/h depois disso.':'<b>Sem maral forte durante o dia.</b> Dá pra voltar mais tarde se a onda segurar.',
+    rainy.length?'<b>Chuva:</b> chance acima de 50% entre '+rainy[0]+'h e '+(rainy[rainy.length-1]+1)+'h.':'<b>Chuva:</b> pouca chance durante o dia.',
+    '<b>Sol:</b> nasce '+hm(D.sunrise)+', se põe '+hm(D.sunset)+'. Confira a tábua de maré antes de descer.'];
+  D.card=range(day.map(h=>D.wave[h]),m2)+' m · melhor '+D.win;
+  return D;
+}
+
+let DAYS=[],sel=0;
+function build(m,w,stamp){
+  const keys=w.daily.time;
+  DAYS=keys.map((k,i)=>{const s=i*24,e=s+24;return analyse({date:k,sunrise:w.daily.sunrise[i],sunset:w.daily.sunset[i],
+    wave:m.hourly.wave_height.slice(s,e).map(v=>v??0),per:m.hourly.wave_period.slice(s,e).map(v=>v??0),
+    wind:w.hourly.wind_speed_10m.slice(s,e),dir:w.hourly.wind_direction_10m.slice(s,e),gust:w.hourly.wind_gusts_10m.slice(s,e),rain:w.hourly.precipitation_probability.slice(s,e).map(v=>v??0)})});
+  const t=DAYS.findIndex(d=>diff(d.date)===0); if(t>=0&&sel<t)sel=t; if(sel>=DAYS.length)sel=0;
+  const u=new Date(stamp);$('updated').textContent='Previsão atualizada em '+pad(u.getDate())+'/'+pad(u.getMonth()+1)+' às '+pad(u.getHours())+':'+pad(u.getMinutes())+'.';
+  $('msg').hidden=true;$('app').hidden=false;render();
+}
+function render(){
+  const D=DAYS[sel];
+  $('days').innerHTML=DAYS.map((d,i)=>'<button class="day-btn" role="tab" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span class="day-rel">'+rel(diff(d.date))+'</span><span class="day-sub">'+fmt(d.date)+'</span><span class="day-sub">'+d.card+'</span></button>').join('');
+  $('board').textContent=D.board;$('boardNote').textContent=D.boardNote;$('win').textContent=D.win;$('winNote').textContent=D.winNote;
+  $('periods').innerHTML=D.periods.map(p=>'<div class="pc"><span class="pt">'+p.t+'</span><span class="pn">'+p.n+'</span><div class="st"><span>Ondulação</span><b>'+p.wave+'</b></div><div class="st"><span>Período</span><b>'+p.per+'</b></div><div class="st"><span>Vento</span><b>'+p.wind+'</b></div><div class="st"><span>Chuva</span><b>'+p.rain+'</b></div><span class="chip '+p.k+'">'+p.chip+'</span><p class="note">'+p.note+'</p></div>').join('');
+  $('sumTitle').textContent='Resumo · '+rel(diff(D.date)).toLowerCase()+', '+fmt(D.date).split(' · ')[1];
+  $('summary').innerHTML=D.summary.map(s=>'<li><span>'+s+'</span></li>').join('');
+  chart(D);
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day-btn');if(b){sel=+b.dataset.i;render()}});
+
+const svg=$('chart'),NS='http://www.w3.org/2000/svg',tip=$('tip');
+const W=900,pL=36,pR=14,wT=20,wH=110,nT=wT+wH+36,nH=100,aB=nT+nH+22,pW=W-pL-pR;
+const x=h=>pL+(h/23)*pW,ny=v=>nT+nH-(Math.min(v,20)/20)*nH;
+function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;svg.appendChild(e);return e}
+const col=s=>'var(--'+s+')';
+function chart(D){
+  svg.innerHTML='';const top=Math.max(.8,Math.ceil(Math.max(...D.wave)*5)/5),wy=v=>wT+wH-(v/top)*wH;
+  el('rect',{x:x(+D.sunrise.slice(11,13)),y:wT,width:x(+D.sunset.slice(11,13))-x(+D.sunrise.slice(11,13)),height:nT+nH-wT,fill:'var(--accent)',opacity:.05});
+  [0,6,12,18,23].forEach(h=>{el('line',{x1:x(h),y1:wT,x2:x(h),y2:nT+nH,stroke:'var(--border)'});el('text',{x:x(h),y:aB+4,'text-anchor':'middle',fill:'var(--ink-faint)','font-family':'JetBrains Mono,monospace','font-size':12},pad(h)+'h')});
+  el('text',{x:pL,y:wT-6,fill:'var(--ink-muted)','font-family':'Work Sans','font-size':13,'font-weight':600},'Ondulação (m)');
+  el('text',{x:pL,y:nT-6,fill:'var(--ink-muted)','font-family':'Work Sans','font-size':13,'font-weight':600},'Vento (km/h) e direção');
+  [top/2,top].forEach(v=>el('text',{x:pL-6,y:wy(v)+4,'text-anchor':'end',fill:'var(--ink-faint)','font-family':'JetBrains Mono,monospace','font-size':10},br(v)));
+  [10,20].forEach(v=>el('text',{x:pL-6,y:ny(v)+4,'text-anchor':'end',fill:'var(--ink-faint)','font-family':'JetBrains Mono,monospace','font-size':10},v));
+  let a='M'+x(0)+','+wy(0);D.wave.forEach((v,h)=>a+=' L'+x(h)+','+wy(v));el('path',{d:a+' L'+x(23)+','+wy(0)+' Z',fill:'var(--wave-fill)'});
+  el('path',{d:'M'+D.wave.map((v,h)=>x(h)+','+wy(v)).join(' L'),fill:'none',stroke:'var(--wave-line)','stroke-width':2.5,'stroke-linejoin':'round'});
+  const bw=pW/24*.62;
+  D.wind.forEach((w,h)=>{const s=D.st[h],by=ny(w);el('rect',{x:x(h)-bw/2,y:by,width:bw,height:nT+nH-by,fill:col(s),opacity:.85,rx:2});
+    const r=((D.dir[h]+180)%360-90)*Math.PI/180,cx=x(h),cy=nT+nH+10;el('line',{x1:cx,y1:cy,x2:cx+Math.cos(r)*7,y2:cy+Math.sin(r)*7,stroke:col(s),'stroke-width':2,'stroke-linecap':'round'})});
+  svg.setAttribute('viewBox','0 0 '+W+' '+(aB+30));
+  D.wind.forEach((w,h)=>{const hit=el('rect',{x:x(h)-pW/48,y:0,width:pW/24,height:aB,fill:'transparent'});
+    const show=()=>{tip.innerHTML='<b>'+pad(h)+'h</b><br>onda '+m2(D.wave[h])+' m · per. '+br(D.per[h])+' s<br>vento '+br(w)+' km/h '+compass(D.dir[h])+' · '+lbl[D.st[h]]+'<br>rajada '+br(D.gust[h])+' km/h · chuva '+D.rain[h]+'%';
+      const rc=svg.getBoundingClientRect(),wr=tip.parentElement.getBoundingClientRect();let left=x(h)*rc.width/W+rc.left-wr.left;left=Math.max(110,Math.min(wr.width-110,left));tip.style.left=left+'px';tip.style.top=(rc.top-wr.top+10)+'px';tip.hidden=false};
+    hit.addEventListener('mouseenter',show);hit.addEventListener('click',show);hit.addEventListener('mouseleave',()=>tip.hidden=true)});
+}
+document.addEventListener('click',e=>{if(!e.target.closest('#chart'))tip.hidden=true});
+
+async function load(){
+  $('refresh').textContent='↻ Atualizando…';
+  try{
+    const [m,w]=await Promise.all([fetch(MARINE).then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(WX).then(r=>{if(!r.ok)throw 0;return r.json()})]);
+    const stamp=Date.now();try{localStorage.setItem('pico',JSON.stringify({m,w,stamp}))}catch(e){}
+    build(m,w,stamp);
+  }catch(e){
+    let c=null;try{c=JSON.parse(localStorage.getItem('pico'))}catch(_){}
+    if(c&&c.w.daily.time.some(k=>diff(k)>=0)){build(c.m,c.w,c.stamp);$('updated').textContent+=' Sem internet agora: mostrando a última previsão salva.'}
+    else{$('msg').hidden=false;$('msg').className='msg err';$('msg').textContent='Não deu pra buscar a previsão. Confira a internet e toque em Atualizar.'}
+  }
+  $('refresh').textContent='↻ Atualizar';
+}
+$('refresh').addEventListener('click',load);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&DAYS.length&&diff(DAYS[0].date)<0)load()});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+if(ios&&!standalone)$('install').style.display='block';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+load();
+}
+</script>
+</body></html>
